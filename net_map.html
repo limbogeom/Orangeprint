@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2984b6480598bbe7dbcc97d1ae5a5361 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <script>
+        var markers=[],lines=[];
+        function updateMarkers(d){
+            markers.forEach(m=>map_2984b6480598bbe7dbcc97d1ae5a5361.removeLayer(m));
+            lines.forEach(l=>map_2984b6480598bbe7dbcc97d1ae5a5361.removeLayer(l));
+            markers=[];lines=[];
+            d.forEach(i=>{
+                var marker = L.circleMarker([i.lat,i.lon],{radius:6,color:'#ffa500',fillColor:'#ffa500',
+                             fillOpacity:0.7,weight:2}).bindPopup(i.popup).addTo(map_2984b6480598bbe7dbcc97d1ae5a5361);
+                markers.push(marker);
+                var line = L.polyline([[i.my_lat,i.my_lon],[i.lat,i.lon]],
+                           {color:'#ffa500',weight:1.5,opacity:0.5}).addTo(map_2984b6480598bbe7dbcc97d1ae5a5361);
+                lines.push(line);
+            });
+        }
+        function showLink(ip,id,full){
+                var bid = full?'linkf_'+id:'link_'+id;
+                var did = full?'linkrf_'+id:'linkr_'+id;
+                var btn = document.getElementById(bid);
+                var div = document.getElementById(did);
+                if(!btn || !div) return;
+
+                btn.disabled = true;
+                btn.innerHTML = '⏳ Looking up...';
+
+                fetch('https://dns.google/resolve?name=' + ip + '&type=PTR')
+                    .then(r => r.json())
+                    .then(d => {
+                        if (d.Answer && d.Answer.length > 0) {
+                            let host = d.Answer[0].data;
+                            if (host.endsWith('.')) host = host.slice(0,-1);
+                            div.innerHTML =
+                                `<span style="color:#00ff00;font-weight:bold">🔗 ${host}</span>`;
+                        } else {
+                            div.innerHTML =
+                                `<span style="color:#ffaa00;font-weight:bold">ℹ️ No reverse DNS (normal)</span>`;
+                        }
+                        btn.style.display='none';
+                    })
+                    .catch(() => {
+                        div.innerHTML =
+                            `<span style="color:#ff6666">⚠️ DNS lookup blocked</span>`;
+                        btn.style.display='none';
+                    });
+            }
+
+        </script>
+    
+            <div class="folium-map" id="map_2984b6480598bbe7dbcc97d1ae5a5361" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2984b6480598bbe7dbcc97d1ae5a5361 = L.map(
+                "map_2984b6480598bbe7dbcc97d1ae5a5361",
+                {
+                    center: [49.5543, 25.6081],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 3,
+  "zoomControl": false,
+  "preferCanvas": false,
+  "worldCopyJump": false,
+  "noWrap": true,
+  "maxBounds": [
+[
+-85,
+-180,
+],
+[
+85,
+180,
+],
+],
+  "maxBoundsViscosity": 1.0,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_03e874f0326c2219c8c910b3260009f8 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 2,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_03e874f0326c2219c8c910b3260009f8.addTo(map_2984b6480598bbe7dbcc97d1ae5a5361);
+        
+    
+            map_2984b6480598bbe7dbcc97d1ae5a5361.fitBounds(
+                [[-85, -180], [85, 180]],
+                {}
+            );
+        
+    
+            var circle_marker_03450d80541e134b370785793894d74d = L.circleMarker(
+                [49.5543, 25.6081],
+                {"bubblingMouseEvents": true, "color": "#ffcc00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffcc00", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_2984b6480598bbe7dbcc97d1ae5a5361);
+        
+    
+        var popup_6576b1ee7605d08d27baec3ebdfc917f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a2a4503dfda5c0c70d888d28dbdc6ea2 = $(`<div id="html_a2a4503dfda5c0c70d888d28dbdc6ea2" style="width: 100.0%; height: 100.0%;"><b>You</b><br>Ternopil, Ukraine</div>`)[0];
+                popup_6576b1ee7605d08d27baec3ebdfc917f.setContent(html_a2a4503dfda5c0c70d888d28dbdc6ea2);
+            
+        
+
+        circle_marker_03450d80541e134b370785793894d74d.bindPopup(popup_6576b1ee7605d08d27baec3ebdfc917f)
+        ;
+
+        
+    
+</script>
+</html>
